@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- CYBER HEADER -->
+<div class="cyber-header">
+    <div class="status-grid">
+        <div class="status-dot pulsing-green"></div>
+        <div class="status-dot pulsing-orange" style="animation-delay: 0.3s;"></div>
+        <div class="status-dot pulsing-red" style="animation-delay: 0.6s;"></div>
+    </div>
+    
+    <div class="header-title">
+        <h1>⚔️ CYBERGARD</h1>
+        <h2>ML SECURITY OPERATIONS CENTER v2.0</h2>
+    </div>
+    
+    <div class="header-stats">
+        <div class="stat-box">
+            <div class="stat-label">Active Threats</div>
+            <div class="stat-value" id="threat-count">0</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">ML Accuracy</div>
+            <div class="stat-value">99.24%</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Blocked Packets</div>
+            <div class="stat-value" id="blocked-count">0</div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div class="dashboard-grid">
+    <!-- ML SCAN PANEL -->
+    <div class="panel scan-panel">
+        <div class="panel-header">
+            <h3>🚀 AI Packet Analyzer</h3>
+            <span class="panel-status online">LIVE</span>
+        </div>
+        
+        <div class="scan-input">
+            <textarea id="packet-input" rows="5" placeholder="Paste network packet JSON...&#10;Example:&#10;{&#10;  &quot;duration&quot;: 0,&#10;  &quot;src_bytes&quot;: 181,&#10;  &quot;dst_bytes&quot;: 545,&#10;  &quot;count&quot;: 8,&#10;  &quot;srv_count&quot;: 5&#10;}"></textarea>
+            <button class="scan-btn" onclick="analyzePacket()">🧠 ANALYZE WITH ML</button>
+        </div>
+        
+        <div id="scan-result" class="scan-result hidden">
+            <div class="prediction-display">
+                <div class="pred-icon">🛡️</div>
+                <div class="pred-details">
+                    <h4 id="pred-label">Analyzing...</h4>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidence-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="confidence-text" id="confidence-text">0%</span>
+                </div>
+            </div>
+            <div id="probs-display" class="prob-dist"></div>
+        </div>
+    </div>
+
+    <!-- THREAT FEED -->
+    <div class="panel threat-feed">
+        <div class="panel-header">
+            <h3>📡 Live Threat Feed</h3>
+            <span class="panel-status critical">MONITORING</span>
+        </div>
+        <div id="threat-list" class="threat-list">
+            <div style="color: #9ca3af; text-align: center; padding: 20px;">Loading threats...</div>
+        </div>
+    </div>
+
+    <!-- METRICS PANEL -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3>📊 System Metrics</h3>
+        </div>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">Scans Today</div>
+                <div class="metric-value">15,234</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Accuracy</div>
+                <div class="metric-value">99.2%</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Uptime</div>
+                <div class="metric-value">99.98%</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Response</div>
+                <div class="metric-value">&lt;10ms</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSOLE -->
+    <div class="panel">
+        <div class="panel-header">
+            <h3>📋 Activity Log</h3>
+        </div>
+        <div id="threat-feed" class="console">
+            <div class="console-line">[SYSTEM] CyberGuard SOC initialized</div>
+            <div class="console-line">[INFO] ML models loaded successfully</div>
+            <div class="console-line">[INFO] Monitoring started...</div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

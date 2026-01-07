@@ -1,0 +1,6 @@
+duration,src_bytes,dst_bytes,count,srv_count,label
+0,181,545,8,5,normal
+10,2000,1500,25,10,dos
+5,400,300,12,8,probe
+15,1200,800,20,15,normal
+20,5000,3000,50,25,dos
